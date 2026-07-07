@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body, #root {
+  height: 100%;
+  background-color: #0B0F14;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+.font-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@layer components {
+  .card {
+    @apply bg-ink-800 border border-ink-700/60 rounded-xl2 shadow-card;
+  }
+
+  .btn-primary {
+    @apply bg-gold-500 text-ink-950 font-semibold rounded-xl2 py-4 px-5 text-base active:scale-[0.98] transition-transform shadow-pop disabled:opacity-40 disabled:active:scale-100;
+  }
+
+  .btn-secondary {
+    @apply bg-ink-700 text-ink-100 font-medium rounded-xl2 py-4 px-5 text-base active:scale-[0.98] transition-transform disabled:opacity-40 disabled:active:scale-100;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent border border-ink-600 text-ink-200 font-medium rounded-xl2 py-3 px-4 active:scale-[0.98] transition-transform;
+  }
+
+  .input {
+    @apply w-full bg-ink-850 border border-ink-600 rounded-xl2 py-3.5 px-4 text-ink-100 placeholder:text-ink-400 focus:outline-none focus:border-gold-500 transition-colors;
+  }
+
+  .label {
+    @apply text-xs uppercase tracking-wider text-ink-300 font-semibold mb-2 block;
+  }
+
+  .pill {
+    @apply px-2.5 py-1 rounded-full text-xs font-semibold;
+  }
+}
